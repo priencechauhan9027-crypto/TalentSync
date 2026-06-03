@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java DSA Interview Practice</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Poppins", sans-serif; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0b1020, #161f45, #0f172a);
+      color: #e5e7eb;
+      padding: 18px;
+    }
+    .app {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 16px;
+    }
+    .card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 14px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .left-panel { padding: 14px; }
+    .title { font-size: 22px; font-weight: 700; margin-bottom: 10px; color: #f8fafc; }
+    .subtitle { font-size: 13px; color: #cbd5e1; margin-bottom: 12px; }
+    .progress-wrap {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 8px; font-size: 13px;
+    }
+    .bar {
+      width: 100%; height: 10px; background: rgba(255,255,255,0.12);
+      border-radius: 999px; overflow: hidden; margin-bottom: 14px;
+    }
+    .bar > span {
+      display: block; height: 100%; width: 0%;
+      background: linear-gradient(90deg, #22c55e, #06b6d4, #6366f1);
+      transition: width .25s ease;
+    }
+    .q-list { display: grid; gap: 8px; }
+    .q-item {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04);
+      cursor: pointer;
+      font-size: 13px;
+      color: #e2e8f0;
+      transition: .2s;
+    }
+    .q-item:hover { transform: translateY(-1px); border-color: rgba(56,189,248,0.8); }
+    .q-item.active { border-color: #38bdf8; background: rgba(56,189,248,0.15); }
+    .q-item.pass { border-color: #22c55e; background: rgba(34,197,94,0.15); }
+    .main-panel { padding: 16px; }
+    .row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .q-title { font-size: 22px; font-weight: 700; color: #f8fafc; }
+    .chips { display: flex; gap: 8px; }
+    .chip {
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+      background: rgba(255,255,255,0.06);
+    }
+    .desc {
+      margin-top: 12px;
+      white-space: pre-line;
+      line-height: 1.55;
+      color: #dbeafe;
+      font-size: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(15,23,42,0.55);
+    }
+    textarea {
+      margin-top: 12px;
+      width: 100%;
+      min-height: 320px;
+      resize: vertical;
+      border-radius: 12px;
+      border: 1px solid rgba(148,163,184,0.55);
+      background: #0b1226;
+      color: #e2e8f0;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.4;
+      font-family: Consolas, "Courier New", monospace;
+    }
+    textarea:focus { outline: none; border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,.2); }
+    .actions { margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(90deg, #2563eb, #7c3aed);
+    }
+    button.secondary { background: linear-gradient(90deg, #475569, #334155); }
+    button.green { background: linear-gradient(90deg, #16a34a, #059669); }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    .output {
+      margin-top: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(2,6,23,0.65);
+      min-height: 180px;
+      padding: 12px;
+      white-space: pre-wrap;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .ok { color: #86efac; }
+    .err { color: #fca5a5; }
+    .info { color: #93c5fd; }
+    @media (max-width: 980px) {
+      .app { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="card left-panel">
+      <div class="title">Java DSA Interview</div>
+      <div class="subtitle">Solve all 10 questions. Errors/test failures will show below until all tests pass.</div>
+      <div class="progress-wrap">
+        <span>Progress</span>
+        <b id="progressText">0 / 10</b>
+      </div>
+      <div class="bar"><span id="progressBar"></span></div>
+      <div class="q-list" id="questionList"></div>
+    </aside>
+
+    <main class="card main-panel">
+      <div class="row">
+        <h2 class="q-title" id="questionTitle"></h2>
+        <div class="chips">
+          <span class="chip" id="questionIndex"></span>
+          <span class="chip">Language: Java</span>
+        </div>
+      </div>
+      <div class="desc" id="questionDesc"></div>
+      <textarea id="editor" spellcheck="false"></textarea>
+      <div class="actions">
+        <button id="runBtn">Run Test Cases</button>
+        <button class="secondary" id="resetBtn">Reset Code</button>
+        <button class="green" id="nextBtn">Next Question</button>
+      </div>
+      <div class="output info" id="output">Click "Run Test Cases" to compile and test your Java solution.</div>
+    </main>
+  </div>
+
+  <script>
+    const API_URLS = [
+      "https://emkc.org/api/v2/piston/execute",
+      "https://piston.rs/api/v2/execute"
+    ];
+
+    const questions = [
+      {
+        title: "Add Two Numbers",
+        desc: "Return sum of two integers.\nMethod: public int add(int a, int b)",
+        starter: `class Solution {
+    public int add(int a, int b) {
+        // TODO
+        return 0;
+    }
+}`,
+        harness: `public class Main {
+    static void check(boolean cond, String msg){ if(!cond) throw new RuntimeException(msg); }
+    public static void main(String[] args){
+        Solution s = new Solution();
+        check(s.add(2,3) == 5, "TC1 failed");
+        check(s.add(-1,1) == 0, "TC2 failed");
+        check(s.add(10,15) == 25, "TC3 failed");
+        System.out.println("ALL_TESTS_PASSED");
+    }
+}`
+      },
+      {
+        title: "Even or Odd",
+        desc: "Return true if number is even else false.\nMethod: public boolean isEven(int n)",
+        starter: `class Solution {
+    public boolean isEven(int n) {
+        // TODO
+        return false;
+    }
+}`,
+        harness: `public class Main {
+    static void check(boolean cond, String msg){ if(!cond) throw new RuntimeException(msg); }
+    public static void main(String[] args){
+        Solution s = new Solution();
+        check(s.isEven(4), "TC1 failed");
+        check(!s.isEven(7), "TC2 failed");
+        check(s.isEven(0), "TC3 failed");
+        System.out.println("ALL_TESTS_PASSED");
+    }
+}`
+      },
+      {
+        title: "Maximum of Two",
+        desc: "Return greater value among a and b.\nMethod: public int maxOfTwo(int a, int b)",
+        starter: `class Solution {
+    public int maxOfTwo(int a, int b) {
+        // TODO
+        return 0;
+    }
+}`,
+        harness: `public class Main {
+    static void check(boolean cond, String msg){ if(!cond) throw new RuntimeException(msg); }
+    public static void main(String[] args){
+        Solution s = new Solution();
+        check(s.maxOfTwo(4,9) == 9, "TC1 failed");
+        check(s.maxOfTwo(11,2) == 11, "TC2 failed");
+        check(s.maxOfTwo(-1,-5) == -1, "TC3 failed");
+        System.out.println("ALL_TESTS_PASSED");
+    }
+}`
+      },
+      {
+        title: "Square of Number",
+        desc: "Return square of n.\nMethod: public int square(int n)",
+        starter: `class Solution {
+    public int square(int n) {
+        // TODO
+        return 0;
+    }
+}`,
+        harness: `public class Main {
+    static void check(boolean cond, String msg){ if(!cond) throw new RuntimeException(msg); }
+    public static void main(String[] args){
+        Solution s = new Solution();
+        check(s.square(5) == 25, "TC1 failed");
+        check(s.square(-4) == 16, "TC2 failed");
+        check(s.square(0) == 0, "TC3 failed");
+        System.out.println("ALL_TESTS_PASSED");
+    }
+}`
+      },
+      {
+        title: "String Length",
+        desc: "Return length of given string.\nMethod: public int getLength(String s)",
+        starter: `class Solution {
+    public int getLength(String s) {
+        // TODO
+        return 0;
+    }
+}`,
+        harness: `public class Main {
+    static void check(boolean cond, String msg){ if(!cond) throw new RuntimeException(msg); }
+    public static void main(String[] args){
+        Solution s = new Solution();
+        check(s.getLength("java") == 4, "TC1 failed");
+        check(s.getLength("") == 0, "TC2 failed");
+        check(s.getLength("interview") == 9, "TC3 failed");
+        System.out.println("ALL_TESTS_PASSED");
+    }
+}`
+      },
+      {
+        title: "Convert to Uppercase",
+        desc: "Return uppercase version of input string.\nMethod: public String toUpper(String s)",
+        starter: `class Solution {
+    public String toUpper(String s) {
+        // TODO
+        return "";
+    }
+}`,
+        harness: `public class Main {
+    static void check(boolean cond, String msg){ if(!cond) throw new RuntimeException(msg); }
+    public static void main(String[] args){
+        Solution s = new Solution();
+        check(s.toUpper("hello").equals("HELLO"), "TC1 failed");
+        check(s.toUpper("Java123").equals("JAVA123"), "TC2 failed");
+        check(s.toUpper("").equals(""), "TC3 failed");
+        System.out.println("ALL_TESTS_PASSED");
+    }
+}`
+      },
+      {
+        title: "Reverse String",
+        desc: "Return reversed string.\nMethod: public String reverse(String s)",
+        starter: `class Solution {
+    public String reverse(String s) {
+        // TODO
+        return "";
+    }
+}`,
+        harness: `public class Main {
+    static void check(boolean cond, String msg){ if(!cond) throw new RuntimeException(msg); }
+    public static void main(String[] args){
+        Solution s = new Solution();
+        check(s.reverse("abc").equals("cba"), "TC1 failed");
+        check(s.reverse("madam").equals("madam"), "TC2 failed");
+        check(s.reverse("").equals(""), "TC3 failed");
+        System.out.println("ALL_TESTS_PASSED");
+    }
+}`
+      },
+      {
+        title: "Factorial",
+        desc: "Return factorial of n (n >= 0).\nMethod: public int factorial(int n)",
+        starter: `class Solution {
+    public int factorial(int n) {
+        // TODO
+        return 1;
+    }
+}`,
+        harness: `public class Main {
+    static void check(boolean cond, String msg){ if(!cond) throw new RuntimeException(msg); }
+    public static void main(String[] args){
+        Solution s = new Solution();
+        check(s.factorial(0) == 1, "TC1 failed");
+        check(s.factorial(5) == 120, "TC2 failed");
+        check(s.factorial(3) == 6, "TC3 failed");
+        System.out.println("ALL_TESTS_PASSED");
+    }
+}`
+      },
+      {
+        title: "Count Vowels",
+        desc: "Count vowels (a,e,i,o,u) in lowercase/uppercase string.\nMethod: public int countVowels(String s)",
+        starter: `class Solution {
+    public int countVowels(String s) {
+        // TODO
+        return 0;
+    }
+}`,
+        harness: `public class Main {
+    static void check(boolean cond, String msg){ if(!cond) throw new RuntimeException(msg); }
+    public static void main(String[] args){
+        Solution s = new Solution();
+        check(s.countVowels("hello") == 2, "TC1 failed");
+        check(s.countVowels("AEIOU") == 5, "TC2 failed");
+        check(s.countVowels("xyz") == 0, "TC3 failed");
+        System.out.println("ALL_TESTS_PASSED");
+    }
+}`
+      },
+      {
+        title: "Check Palindrome String",
+        desc: "Return true if input string is palindrome.\nMethod: public boolean isPalindrome(String s)",
+        starter: `class Solution {
+    public boolean isPalindrome(String s) {
+        // TODO
+        return false;
+    }
+}`,
+        harness: `public class Main {
+    static void check(boolean cond, String msg){ if(!cond) throw new RuntimeException(msg); }
+    public static void main(String[] args){
+        Solution s = new Solution();
+        check(s.isPalindrome("madam"), "TC1 failed");
+        check(!s.isPalindrome("hello"), "TC2 failed");
+        check(s.isPalindrome("a"), "TC3 failed");
+        System.out.println("ALL_TESTS_PASSED");
+    }
+}`
+      }
+    ];
+
+    const solved = Array(questions.length).fill(false);
+    const drafts = {};
+    let current = 0;
+
+    const listEl = document.getElementById("questionList");
+    const titleEl = document.getElementById("questionTitle");
+    const indexEl = document.getElementById("questionIndex");
+    const descEl = document.getElementById("questionDesc");
+    const editor = document.getElementById("editor");
+    const output = document.getElementById("output");
+    const runBtn = document.getElementById("runBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const progressText = document.getElementById("progressText");
+    const progressBar = document.getElementById("progressBar");
+
+    function getCodeFor(i){
+      if(drafts[i] !== undefined) return drafts[i];
+      return questions[i].starter;
+    }
+
+    function refreshProgress(){
+      const count = solved.filter(Boolean).length;
+      progressText.textContent = `${count} / ${questions.length}`;
+      progressBar.style.width = `${(count / questions.length) * 100}%`;
+      if(count === questions.length){
+        output.className = "output ok";
+        output.textContent = "Excellent! All 10 questions passed all test cases.";
+      }
+    }
+
+    function renderList(){
+      listEl.innerHTML = "";
+      questions.forEach((q, i) => {
+        const btn = document.createElement("div");
+        btn.className = "q-item" + (i === current ? " active" : "") + (solved[i] ? " pass" : "");
+        btn.textContent = `Q${i + 1}. ${q.title}`;
+        btn.onclick = () => {
+          drafts[current] = editor.value;
+          current = i;
+          loadQuestion();
+        };
+        listEl.appendChild(btn);
+      });
+    }
+
+    function loadQuestion(){
+      const q = questions[current];
+      titleEl.textContent = q.title;
+      indexEl.textContent = `Question ${current + 1} / ${questions.length}`;
+      descEl.textContent = q.desc;
+      editor.value = getCodeFor(current);
+      output.className = "output info";
+      output.textContent = "Run your code to see compile/runtime/test errors on this page.";
+      renderList();
+      refreshProgress();
+      nextBtn.disabled = current === questions.length - 1;
+    }
+
+    async function executeWithFallback(payload){
+      let lastError = null;
+      for(const url of API_URLS){
+        try {
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if(!res.ok){
+            throw new Error(`HTTP ${res.status} from ${url}`);
+          }
+          return await res.json();
+        } catch (err){
+          lastError = err;
+        }
+      }
+      throw lastError || new Error("All compiler endpoints failed.");
+    }
+
+    async function runTests(){
+      drafts[current] = editor.value;
+      const q = questions[current];
+      const source = `${editor.value}\n\n${q.harness}`;
+
+      runBtn.disabled = true;
+      runBtn.textContent = "Running...";
+      output.className = "output info";
+      output.textContent = "Compiling and running test cases...";
+
+      try {
+        const data = await executeWithFallback({
+          language: "java",
+          version: "15.0.2",
+          files: [{ content: source }]
+        });
+        const compileErr = data?.compile?.stderr || data?.compile?.output || "";
+        const runErr = data?.run?.stderr || "";
+        const runOut = data?.run?.stdout || "";
+
+        if(compileErr.trim()){
+          output.className = "output err";
+          output.textContent = `Compilation Error:\n${compileErr}`;
+          solved[current] = false;
+        } else if(runErr.trim()){
+          output.className = "output err";
+          output.textContent = `Runtime/Test Error:\n${runErr}`;
+          solved[current] = false;
+        } else if(runOut.includes("ALL_TESTS_PASSED")){
+          solved[current] = true;
+          output.className = "output ok";
+          output.textContent = "All test cases passed for this question.";
+        } else {
+          solved[current] = false;
+          output.className = "output err";
+          output.textContent = `Tests failed.\nOutput:\n${runOut || "(no output)"}`;
+        }
+      } catch (err){
+        solved[current] = false;
+        output.className = "output err";
+        const localFileHint = window.location.protocol === "file:"
+          ? "\nTip: Open this page using Live Server / localhost (not direct file open)."
+          : "";
+        output.textContent = `Error while running code:\n${err.message}${localFileHint}\nIf issue persists, check internet/firewall and try again.`;
+      } finally {
+        runBtn.disabled = false;
+        runBtn.textContent = "Run Test Cases";
+        renderList();
+        refreshProgress();
+      }
+    }
+
+    runBtn.addEventListener("click", runTests);
+    resetBtn.addEventListener("click", () => {
+      drafts[current] = questions[current].starter;
+      editor.value = questions[current].starter;
+      output.className = "output info";
+      output.textContent = "Code reset to starter template.";
+    });
+    nextBtn.addEventListener("click", () => {
+      drafts[current] = editor.value;
+      if(current < questions.length - 1){
+        current += 1;
+        loadQuestion();
+      }
+    });
+
+    loadQuestion();
+  </script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VIP Animated Job Post</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: #0b1120;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Animated background blobs */
+.bg {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #6366f1, transparent);
+  filter: blur(120px);
+  animation: move 10s infinite alternate;
+}
+.bg2 {
+  background: radial-gradient(circle, #a855f7, transparent);
+  animation-delay: 2s;
+}
+
+@keyframes move {
+  from { transform: translate(-100px, -100px); }
+  to { transform: translate(100px, 100px); }
+}
+
+/* Card */
+.container {
+  position: relative;
+  width: 900px;
+  padding: 40px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  animation: fadeUp 0.8s ease;
+}
+
+/* Entry animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header */
+.header h2 {
+  color: white;
+  font-size: 26px;
+}
+.header p {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-top: 5px;
+  margin-bottom: 25px;
+}
+
+/* Grid */
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.full { grid-column: span 2; }
+
+/* Field */
+.field {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.field label {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+/* Input */
+.field input,
+.field textarea,
+.field select {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.02);
+  color: white;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+/* Hover lift */
+.field input:hover,
+.field textarea:hover,
+.field select:hover {
+  transform: translateY(-2px);
+}
+
+/* Focus glow */
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99,102,241,0.2);
+  transform: scale(1.02);
+}
+
+/* Textarea */
+textarea {
+  height: 90px;
+  resize: none;
+}
+
+/* Buttons */
+.actions {
+  margin-top: 30px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Base btn */
+.btn {
+  padding: 12px 22px;
+  border-radius: 10px;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Primary */
+.primary {
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Button shine */
+.primary::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.3), transparent);
+  top: 0;
+  left: -100%;
+}
+
+.primary:hover::after {
+  left: 100%;
+  transition: 0.7s;
+}
+
+.primary:hover {
+  transform: translateY(-2px);
+}
+
+/* Secondary */
+.secondary {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #94a3b8;
+}
+
+.secondary:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: -300px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  color: white;
+  font-size: 13px;
+  transition: 0.4s;
+}
+.toast.show {
+  right: 20px;
+}
+
+/* Responsive */
+@media(max-width: 800px) {
+  .container { width: 95%; }
+  .form { grid-template-columns: 1fr; }
+  .full { grid-column: span 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="bg bg2"></div>
+
+<div class="container">
+
+  <div class="header">
+    <h2>Post a Job</h2>
+    <p>Create a premium job listing with smooth experience</p>
+  </div>
+
+  <div class="form">
+
+    <div class="field">
+      <label>Job Title</label>
+      <input type="text" id="title">
+    </div>
+
+    <div class="field">
+      <label>Company Name</label>
+      <input type="text" id="company">
+    </div>
+
+    <div class="field">
+      <label>Location</label>
+      <input type="text" id="location">
+    </div>
+
+    <div class="field">
+      <label>Job Type</label>
+      <select id="type">
+        <option value="">Select</option>
+        <option>Full-Time</option>
+        <option>Internship</option>
+        <option>Remote</option>
+      </select>
+    </div>
+
+    <div class="field full">
+      <label>Job Description</label>
+      <textarea id="desc"></textarea>
+    </div>
+
+    <div class="field">
+      <label>Skills</label>
+      <input type="text" id="skills">
+    </div>
+
+    <div class="field">
+      <label>Experience</label>
+      <input type="text" id="exp">
+    </div>
+
+    <div class="field">
+      <label>Salary</label>
+      <input type="text" id="salary">
+    </div>
+
+    <div class="field">
+      <label>Deadline</label>
+      <input type="date" id="date">
+    </div>
+
+  </div>
+
+  <div class="actions">
+    <button class="btn secondary" onclick="clearForm()">Cancel</button>
+    <button class="btn primary" id="btn" onclick="postJob()">Publish Job</button>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function postJob() {
+  let btn = document.getElementById("btn");
+  let fields = document.querySelectorAll("input, textarea, select");
+  let valid = true;
+
+  fields.forEach(f => {
+    if (f.value === "") valid = false;
+  });
+
+  if (!valid) {
+    showToast("Fill all fields", "#ef4444");
+    return;
+  }
+
+  btn.innerText = "Publishing...";
+  btn.disabled = true;
+
+  setTimeout(() => {
+    btn.innerText = "Publish Job";
+    btn.disabled = false;
+    showToast("Job Published Successfully", "#22c55e");
+    clearForm();
+  }, 1800);
+}
+
+function clearForm() {
+  document.querySelectorAll("input, textarea").forEach(el => el.value = "");
+  document.querySelector("select").value = "";
+}
+
+function showToast(msg, color) {
+  let t = document.getElementById("toast");
+  t.innerText = msg;
+  t.style.background = color;
+  t.classList.add("show");
+
+  setTimeout(() => t.classList.remove("show"), 2500);
+}
+</script>
+
+</body>
+</html>

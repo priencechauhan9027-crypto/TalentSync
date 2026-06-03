@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidate Form</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a2d9d6cfd3.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Poppins, sans-serif
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: linear-gradient(145deg, #0f172a, #1e1b4b);
+      color: #e2e8f0
+    }
+
+    .card {
+      width: 100%;
+      max-width: 540px;
+      padding: 28px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(255, 255, 255, .12)
+    }
+
+    .head {
+      text-align: center;
+      margin-bottom: 22px
+    }
+
+    .head h1 {
+      font-size: 1.45rem;
+      font-weight: 700
+    }
+
+    .head p {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-top: 8px
+    }
+
+    .input-box {
+      position: relative;
+      margin-bottom: 16px
+    }
+
+    .input-box input,
+    .input-box textarea,
+    .input-box select {
+      width: 100%;
+      padding: 12px 12px 12px 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      background: rgba(255, 255, 255, .1);
+      color: #fff
+    }
+
+    .input-box input:focus,
+    .input-box textarea:focus,
+    .input-box select:focus {
+      outline: none;
+      border-color: #38bdf8
+    }
+
+    .input-box select option {
+      color: #0f172a
+    }
+
+    .input-box label {
+      position: absolute;
+      left: 38px;
+      top: 12px;
+      color: #94a3b8;
+      font-size: 14px;
+      pointer-events: none;
+      transition: .2s
+    }
+
+    .input-box input:focus~label,
+    .input-box input:not(:placeholde-------r-shown)~label,
+    .input-box textarea:focus~label,
+    .input-box textarea:not(:placeholder-shown)~label,
+    .input-box select:focus~label,
+    .input-box select:valid~label {
+      top: -8px;
+      font-size: 11px;
+      color: #67e8f9
+    }
+
+    .input-box:has(>select) label {
+      top: -8px;
+      font-size: 11px;
+      color: #67e8f9
+    }
+
+    .input-box:has(>select) select {
+      padding-top: 18px;
+      min-height: 46px
+    }
+
+    .input-box i {
+      position: absolute;
+      left: 12px;
+      top: 13px;
+      color: #38bdf8;
+      font-size: 14px
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .row .input-box {
+      flex: 1;
+      min-width: 200px
+    }
+
+    @media(max-width:520px) {
+      .row {
+        flex-direction: column
+      }
+    }
+
+    .upload-wrap {
+      margin: 16px 0
+    }
+
+    .upload-zone {
+      position: relative;
+      border-radius: 12px;
+      padding: 2px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, .4), rgba(168, 85, 247, .35))
+    }
+
+    .upload-inner {
+      border-radius: 10px;
+      background: rgba(15, 23, 42, .6);
+      border: 1px dashed rgba(255, 255, 255, .25);
+      min-height: 140px;
+      position: relative
+    }
+
+    .upload-zone.has-file .upload-drop {
+      display: none
+    }
+
+    .upload-zone:not(.has-file) .upload-result {
+      display: none
+    }
+
+    .upload-zone input[type=file] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      z-index: 2
+    }
+
+    .drap h4 {
+      text-align: center;
+      padding: 40px 16px 8px;
+      font-size: 15px
+    }
+
+    .drap p {
+      text-align: center;
+      font-size: 12px;
+      color: #94a3b8;
+      padding: 0 16px 32px
+    }
+
+    .upload-result {
+      padding: 14px;
+      display: flex;
+      gap: 12px;
+      align-items: center
+    }
+
+    .upload-result .meta {
+      flex: 1;
+      min-width: 0
+    }
+
+    .upload-result button {
+      border: none;
+      background: rgba(239, 68, 68, .25);
+      color: #fecaca;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      cursor: pointer
+    }
+
+    .link-box {
+      margin-top: 8px;
+      font-size: 11px;
+      word-break: break-all;
+      color: #94a3b8
+    }
+
+    .link-box a {
+      color: #67e8f9;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 12px;
+      display: inline-block;
+      margin-bottom: 4px
+    }
+
+    .progress {
+      height: 3px;
+      background: rgba(255, 255, 255, .1);
+      margin-top: 8px;
+      border-radius: 2px
+    }
+
+    .progress i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #22d3ee, #a78bfa);
+      transition: width .3s;
+      border-radius: 2px
+    }
+
+    button.submit {
+      width: 100%;
+      margin-top: 8px;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(92deg, #2563eb, #7c3aed)
+    }
+
+    .upload-zone.drag-over .upload-inner {
+      border-color: #67e8f9;
+      background: rgba(56, 189, 248, .1)
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <header class="head">
+      <h1>Candidate Form</h1>
+      <p>Skills, experience & resume — we match you faster.</p>
+    </header>
+    <form id="candidateForm">
+      <div class="input-box"><i class="fas fa-user"></i><input id="name" required placeholder=" "><label>Name</label>
+      </div>
+      <div class="row">
+        <div class="input-box"><i class="fas fa-envelope"></i><input type="email" id="email" required
+            placeholder=" "><label>Email</label></div>
+        <div class="input-box"><i class="fas fa-phone"></i><input type="tel" id="phone" required
+            placeholder=" "><label>Phone</label></div>
+      </div>
+      <div class="input-box"><i class="fas fa-code"></i><input id="skills" required
+          placeholder=" "><label>Skills</label></div>
+      <div class="row">
+        <div class="input-box"><i class="fas fa-briefcase"></i><input type="number" id="experience" required
+            placeholder=" "><label>Experience (yrs)</label></div>
+        <div class="input-box"><i class="fas fa-graduation-cap"></i><select id="education" required>
+            <option value="" disabled selected>Select</option>
+            <option>B.Tech</option>
+            <option>BCA</option>
+            <option>MCA</option>
+            <option>M.Tech</option>
+            <option>MBA</option>
+            <option>BBA</option>
+          </select><label>Education</label></div>
+      </div>
+      <div class="upload-wrap">
+        <div class="upload-zone" id="uploadZone">
+          <div class="upload-inner">
+            <input type="file" id="fileInput"
+              accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+            <div class="upload-drop drap">
+              <h4>Drop resume or click</h4>
+              <p>PDF, DOC, DOCX · max 10 MB</p>
+            </div>
+            <div class="upload-result">
+              <div class="meta"><strong id="fileName">No file</strong>
+                <div class="link-box" id="fileLinkBox" hidden><a id="filePreviewLink" href="#" target="_blank"
+                    rel="noopener">Open / preview</a>
+                  <div id="fileUrlDisplay"></div>
+                </div>
+                <div class="progress"><i id="prog"></i></div>
+              </div><button type="button" id="removeFile">×</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="input-box"><i class="fas fa-align-left"></i><textarea id="about" rows="4" required
+          placeholder=" "></textarea><label>About</label></div>
+      <button type="submit" class="submit">Submit application</button>
+    </form>
+  </div>
+  <script>
+    const MAX = 10 * 1024 * 1024, fileInput = document.getElementById("fileInput"), uploadZone = document.getElementById("uploadZone");
+    const els = { fn: document.getElementById("fileName"), prog: document.getElementById("prog"), linkBox: document.getElementById("fileLinkBox"), plink: document.getElementById("filePreviewLink"), url: document.getElementById("fileUrlDisplay") };
+    let blobUrl = null;
+    function revoke() { if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null } }
+    function ok(f) { return /\.(pdf|doc|docx)$/i.test(f.name) && (!f.type || /pdf|msword|wordprocessingml/.test(f.type)) }
+    function setFile(f) {
+      if (!f) return;
+      if (!ok(f)) { alert("PDF, DOC, or DOCX only."); fileInput.value = ""; clear(); return }
+      if (f.size > MAX) { alert("Max 10 MB."); fileInput.value = ""; clear(); return }
+      const dt = new DataTransfer(); dt.items.add(f); fileInput.files = dt.files;
+      els.fn.textContent = f.name; revoke(); blobUrl = URL.createObjectURL(f); els.plink.href = blobUrl; els.url.textContent = blobUrl; els.linkBox.hidden = false;
+      uploadZone.classList.add("has-file"); els.prog.style.width = "100%"; setTimeout(() => els.prog.style.width = "0", 500)
+    }
+    function clear() { revoke(); els.plink.removeAttribute("href"); els.url.textContent = ""; els.linkBox.hidden = true; fileInput.value = ""; els.fn.textContent = "No file"; uploadZone.classList.remove("has-file"); els.prog.style.width = "0" }
+    fileInput.onchange = function () { this.files[0] ? setFile(this.files[0]) : clear() };
+    ["dragenter", "dragover"].forEach(ev => uploadZone.addEventListener(ev, e => { e.preventDefault(); uploadZone.classList.add("drag-over") }));
+    uploadZone.ondragleave = e => { if (!uploadZone.contains(e.relatedTarget)) uploadZone.classList.remove("drag-over") };
+    uploadZone.ondrop = e => { e.preventDefault(); uploadZone.classList.remove("drag-over"); const f = e.dataTransfer.files[0]; if (f) setFile(f) };
+    document.getElementById("removeFile").onclick = e => { e.preventDefault(); clear() };
+    document.getElementById("candidateForm").onsubmit = function (e) {
+      e.preventDefault(); const f = fileInput.files[0], job = localStorage.getItem("activeJobId");
+      const $ = id => document.getElementById(id).value.trim();
+      const c = { id: Date.now(), name: $("name"), email: $("email"), phone: $("phone"), skills: document.getElementById("skills").value.split(/[,;\n]/g).map(s => s.trim()).filter(Boolean), jobId: job ? +job : null, experience: document.getElementById("experience").value, education: document.getElementById("education").value, about: $("about"), resume: "", resumeFileName: f ? f.name : "", status: "Pending" };
+      const db = JSON.parse(localStorage.getItem("candidates")) || []; db.push(c); localStorage.setItem("candidates", JSON.stringify(db));
+      location.href = "candidate.html";
+    };
+  </script>
+</body>
+
+</html>
